@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { pool } from "./db.js";
+import { requireAuth } from "./middleware/requireAuth.js";
 
 const app = express();
 app.use(cors({ origin: process.env.APP_URL }));
@@ -15,6 +16,10 @@ app.get("/api/health", async (_req, res) => {
         console.error(err);
         res.status(500).json({ status: "error", database: "not connected" });
     }
+});
+// Signed-in only: requireAuth runs first, then this.
+app.get("/api/me", requireAuth, (_req, res) => {
+    res.json({ user: res.locals.user });
 });
 
 const port = Number(process.env.PORT) || 4000;

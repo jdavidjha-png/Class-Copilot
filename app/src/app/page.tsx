@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import SignIn from "../components/SignIn";
 
 type Health = { status: string; database: string; time?: string };
 
@@ -31,6 +32,7 @@ export default function Home() {
       <Suspense fallback={<p className="text-gray-500">Checking server...</p>}>
         <HealthStatus />
       </Suspense>
+      <SignIn></SignIn>
     </main>
   );
 }
